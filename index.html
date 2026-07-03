@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Treasure Hunter — Temple of Eternity</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-inner">
+    <h1 class="game-title">TREASURE HUNTER</h1>
+    <div class="loading-sub">Temple of Eternity</div>
+    <div class="progress-bar"><div id="loading-bar-fill"></div></div>
+    <div id="loading-text">Loading temple assets...</div>
+  </div>
+</div>
+
+<!-- MAIN MENU -->
+<div id="main-menu" class="screen hidden">
+  <div class="menu-bg-glow"></div>
+  <div class="menu-panel">
+    <h1 class="game-title">TREASURE HUNTER</h1>
+    <div class="loading-sub">Temple of Eternity</div>
+    <div class="menu-buttons">
+      <button id="btn-new-game" class="menu-btn">New Expedition</button>
+      <button id="btn-continue" class="menu-btn">Continue</button>
+      <button id="btn-controls" class="menu-btn">Controls</button>
+      <button id="btn-settings" class="menu-btn">Settings</button>
+    </div>
+    <div class="menu-footer">Solve the puzzles. Escape the temple. Claim the Heart of the Sun.</div>
+  </div>
+</div>
+
+<!-- CONTROLS PANEL -->
+<div id="controls-panel" class="screen hidden">
+  <div class="menu-panel">
+    <h2 class="panel-title">Controls</h2>
+    <div class="controls-list">
+      <div class="control-row"><span>Move</span><span class="key">W A S D</span></div>
+      <div class="control-row"><span>Look</span><span class="key">MOUSE</span></div>
+      <div class="control-row"><span>Jump</span><span class="key">SPACE</span></div>
+      <div class="control-row"><span>Sprint</span><span class="key">SHIFT</span></div>
+      <div class="control-row"><span>Interact</span><span class="key">E</span></div>
+      <div class="control-row"><span>Pause</span><span class="key">ESC</span></div>
+    </div>
+    <button class="menu-btn back-btn" data-back="main-menu">Back</button>
+  </div>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div id="settings-panel" class="screen hidden">
+  <div class="menu-panel">
+    <h2 class="panel-title">Settings</h2>
+    <div class="settings-list">
+      <div class="setting-row">
+        <label>Mouse Sensitivity</label>
+        <input type="range" id="opt-sensitivity" min="0.5" max="5" step="0.1" value="2">
+      </div>
+      <div class="setting-row">
+        <label>Master Volume</label>
+        <input type="range" id="opt-volume" min="0" max="1" step="0.05" value="0.6">
+      </div>
+      <div class="setting-row">
+        <label>Invert Mouse Y</label>
+        <input type="checkbox" id="opt-invert">
+      </div>
+    </div>
+    <button class="menu-btn back-btn" id="settings-back-btn">Back</button>
+  </div>
+</div>
+
+<!-- GAME CONTAINER -->
+<div id="game-container" class="hidden">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- CROSSHAIR -->
+  <div id="crosshair"></div>
+
+  <!-- INTERACTION PROMPT -->
+  <div id="interact-prompt" class="hidden"></div>
+
+  <!-- TOP LEFT: HEALTH / STAMINA -->
+  <div id="hud-topleft">
+    <div class="bar-label">HEALTH</div>
+    <div class="bar-outer"><div id="health-fill" class="bar-fill health-fill"></div></div>
+    <div class="bar-label">STAMINA</div>
+    <div class="bar-outer"><div id="stamina-fill" class="bar-fill stamina-fill"></div></div>
+  </div>
+
+  <!-- TOP RIGHT: QUEST LOG -->
+  <div id="hud-topright">
+    <div class="quest-header">QUEST LOG</div>
+    <ul id="quest-list"></ul>
+  </div>
+
+  <!-- TOP CENTER: COLLAPSE TIMER -->
+  <div id="collapse-timer" class="hidden">
+    <div class="collapse-label">TEMPLE COLLAPSING</div>
+    <div id="collapse-time">01:30</div>
+  </div>
+
+  <!-- BOTTOM: INVENTORY -->
+  <div id="hud-bottom">
+    <div id="inventory-bar"></div>
+    <div id="stat-counters">
+      <span id="gold-counter">💰 0</span>
+      <span id="gem-counter">💎 0</span>
+      <span id="key-counter">🗝 0</span>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toast-container"></div>
+
+  <!-- DAMAGE VIGNETTE -->
+  <div id="damage-vignette"></div>
+
+  <!-- PAUSE MENU -->
+  <div id="pause-menu" class="screen hidden">
+    <div class="menu-panel">
+      <h2 class="panel-title">Paused</h2>
+      <div class="menu-buttons">
+        <button id="btn-resume" class="menu-btn">Resume</button>
+        <button id="btn-pause-settings" class="menu-btn">Settings</button>
+        <button id="btn-save" class="menu-btn">Save Game</button>
+        <button id="btn-quit" class="menu-btn">Quit to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div id="gameover-screen" class="screen hidden">
+    <div class="menu-panel gameover-panel">
+      <h2 class="panel-title gameover-title" id="gameover-title">You Perished</h2>
+      <p id="gameover-message">The temple claims another soul...</p>
+      <div class="menu-buttons">
+        <button id="btn-respawn" class="menu-btn">Respawn at Checkpoint</button>
+        <button id="btn-gameover-menu" class="menu-btn">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VICTORY SCREEN -->
+  <div id="victory-screen" class="screen hidden">
+    <div class="menu-panel victory-panel">
+      <h2 class="panel-title victory-title">You Escaped!</h2>
+      <p>You have claimed the Heart of the Sun and escaped the Temple of Eternity.</p>
+      <div id="victory-stats"></div>
+      <div class="menu-buttons">
+        <button id="btn-play-again" class="menu-btn">Play Again</button>
+        <button id="btn-victory-menu" class="menu-btn">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
